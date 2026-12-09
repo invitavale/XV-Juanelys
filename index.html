@@ -28,7 +28,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="CCSB.css?v=32">
+    <link rel="stylesheet" href="CCSB.css?v=34">
     <script src="https://cdn.lordicon.com/lordicon.js"></script>
     <style>
         /* Carrusel: 3 imágenes simultáneamente con foto central destacada */
@@ -209,6 +209,13 @@
             user-select: all;
         }
         .cuenta-copy { margin-top: .3rem; }
+        .cuenta-dato {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            color: #F3E2B3;
+            text-align: center;
+            margin-bottom: .35rem;
+        }
         /* Regalos en tono claro para mantener los colores intercalados */
         section.gifts-section { background: var(--cielo-suave) !important; }
         section.gifts-section .section-title {
@@ -492,6 +499,10 @@
                 <h2 class="modal-title-dark">Regalos</h2>
                 <p class="modal-text-dark">Tu presencia es mi mejor regalo. Si deseas tener un detalle conmigo, puedes hacerlo por transferencia:</p>
                 <div class="cuenta-box">
+                    <span class="cuenta-label">Banco</span>
+                    <span class="cuenta-dato">BHD</span>
+                    <span class="cuenta-label">A nombre de</span>
+                    <span class="cuenta-dato">María Elizabeth Castillo Mercedes</span>
                     <span class="cuenta-label">Número de cuenta</span>
                     <span class="cuenta-num" id="cuentaNum">10309240031</span>
                     <button class="btn-wedding cuenta-copy" type="button" onclick="copyAccount()">Copiar número</button>
@@ -516,6 +527,6 @@
             } catch(e) {}
         })();
         </script>
-        <script src="JAVAB.js?v=33" defer></script>
+        <script src="JAVAB.js?v=34" defer></script>
 </body>
 </html>
