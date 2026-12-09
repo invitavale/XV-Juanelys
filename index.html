@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es" class="intro-lock">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juanelys - Mis XV Años</title>
+    <meta name="description" content="Quince primaveras han florecido en mi vida y hoy quiero celebrarlas contigo. Sábado 30 de Enero de 2027.">
+    <!-- Vista previa al compartir por WhatsApp / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Invitavale">
+    <meta property="og:url" content="http://invitavale.com/XV-Juanelys/">
+    <meta property="og:title" content="Mis XV Años · Juanelys Díaz Castillo">
+    <meta property="og:description" content="Quince primaveras han florecido en mi vida y hoy quiero celebrarlas contigo. Sábado 30 de Enero de 2027.">
+    <meta property="og:image" content="http://invitavale.com/XV-Juanelys/og-portada.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Juanelys Díaz Castillo, portada de sus XV años">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="http://invitavale.com/XV-Juanelys/og-portada.jpg">
+    <meta itemprop="image" content="http://invitavale.com/XV-Juanelys/og-portada.jpg">
+    <link rel="image_src" href="http://invitavale.com/XV-Juanelys/og-portada.jpg">
+    <meta name="theme-color" content="#4F82BC">
+    <link rel="preload" as="image" href="intro-poster.jpg">
+    <link rel="preload" as="image" href="foto0.jpg">
+    <link rel="preload" as="image" href="mariposa.webp">
+    <link rel="preload" as="image" href="flor-guirnalda.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="CCSB.css?v=32">
+    <script src="https://cdn.lordicon.com/lordicon.js"></script>
+    <style>
+        /* Carrusel: 3 imágenes simultáneamente con foto central destacada */
+        .carousel-track-container {
+            overflow: hidden;
+            width: 100%;
+            position: relative;
+        }
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease;
+            width: 100%;
+            overflow: visible;
+        }
+        .carousel-item {
+            flex: 0 0 33.333%; /* 3 imágenes por fila en PC */
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0; /* usamos gap del track para separación */
+        }
+        .carousel-item img {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 0;
+            box-shadow: 0 10px 24px rgba(20,50,90,0.35);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        /* Marco tipo polaroid ajustado al tamaño real de cada foto:
+           delgado en los tres lados y un poco más grueso en la base. */
+        .framed-photo {
+            width: auto !important;
+            height: auto !important;
+            max-width: 100% !important;
+            max-height: 100% !important;
+            box-sizing: border-box !important;
+            margin: 0 auto;
+            object-fit: contain !important;
+            background: #FFFFFF !important;
+            border: 6px solid #FFFFFF !important;
+            border-bottom-width: 20px !important;
+        }
+
+        @media (min-width: 769px) {
+            .carousel-item.is-center .framed-photo {
+                transform: scale(1.12) rotate(-0.2deg);
+                box-shadow: 0 34px 68px rgba(15,40,75,0.45);
+            }
+        }
+        
+        /* Mobile: una imagen centrada */
+        @media (max-width: 768px) {
+            .carousel-item {
+                flex: 0 0 100% !important; /* 1 imagen por vista en móvil */
+                padding: 0 6px !important;
+                height: 380px !important;
+                display: flex !important;
+                justify-content: center !important;
+                align-items: center !important;
+            }
+            .carousel-item img {
+                width: auto !important;
+                height: auto !important;
+                max-width: 100% !important;
+                max-height: 380px !important;
+                object-fit: contain !important;
+                transform: none !important;
+            }
+            .framed-photo {
+                border-width: 4px !important;
+                border-bottom-width: 14px !important;
+            }
+            
+            .carousel-track-container {
+                height: auto !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .carousel-item img {
+                width: auto !important;
+                height: auto !important;
+                max-width: 100% !important;
+                max-height: 320px !important;
+                object-fit: contain !important;
+                border-radius: 0;
+                transform: none !important;
+            }
+            .framed-photo {
+                border-width: 3px !important;
+                border-bottom-width: 10px !important;
+            }
+            
+            .carousel-item {
+                flex: 0 0 100% !important;
+                padding: 0 8px !important;
+                height: 320px !important;
+            }
+            
+            .carousel-track-container {
+                height: auto !important;
+            }
+        }
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #fff;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 2;
+            padding: 0 10px;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        /* Ajuste temporal: mantener altura visible sin tocar el attachment */
+        @media (min-width: 1025px) {
+            .hero-section {
+                background-image: url('foto0.jpg') !important;
+            }
+        }
+
+        /* Apellidos bajo el nombre */
+        .hero-apellidos {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: clamp(1.15rem, 4vw, 1.6rem);
+            letter-spacing: .06em;
+            margin: -.2rem 0 .6rem;
+            color: #F7E7BE;
+            text-shadow: 0 2px 10px rgba(10,30,60,.55);
+        }
+        /* Foto del lugar */
+        .lugar-foto {
+            display: block;
+            width: 100%;
+            max-width: 340px;
+            margin: 1rem auto .4rem;
+        }
+        /* Datos bancarios */
+        .cuenta-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: .5rem;
+            margin-top: 1.2rem;
+            padding: 1.1rem 1rem;
+            border: 1px dashed rgba(233,207,142,.6);
+            border-radius: 12px;
+            background: rgba(255,255,255,.08);
+        }
+        .cuenta-label {
+            font-family: 'Inter', sans-serif;
+            font-size: .78rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,.8);
+        }
+        .cuenta-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            letter-spacing: .08em;
+            color: #F3E2B3;
+            user-select: all;
+        }
+        .cuenta-copy { margin-top: .3rem; }
+        /* Regalos en tono claro para mantener los colores intercalados */
+        section.gifts-section { background: var(--cielo-suave) !important; }
+        section.gifts-section .section-title {
+            color: var(--marino) !important;
+            text-shadow: none;
+        }
+        section.gifts-section .section-subtitle { color: var(--texto) !important; }
+    </style>
+</head>
+<body>
+    <div class="main-center">
+        <!-- Intro: video de la puerta. Al tocarlo arranca todo (video + música) -->
+        <div id="introVideo" class="intro-video" role="button" tabindex="0"
+             aria-label="Toca para abrir la invitación de Juanelys">
+            <video id="doorVideo" poster="intro-poster.jpg"
+                   playsinline webkit-playsinline preload="auto">
+                <source src="intro.mp4" type="video/mp4">
+                <source src="intro.webm" type="video/webm">
+            </video>
+            <div class="intro-light"></div>
+            <button class="intro-hint" type="button" tabindex="-1">
+                <span class="intro-play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+                </span>
+                Toca para abrir
+            </button>
+        </div>
+
+        <!-- Música de fondo -->
+        <audio id="bgMusic" src="musica.mp3" loop preload="auto"></audio>
+
+        <!-- Reproductor de música -->
+        <div id="musicPlayer" class="music-player" style="display: none;">
+            <button id="musicToggle" class="music-button modern-icon" title="Reproducir/Pausar música">
+                <svg id="volumeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#24548A" stroke="#fff" stroke-width="1"></polygon>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.08" stroke="#24548A" stroke-width="2"></path>
+                    <circle cx="6.5" cy="12" r="1" fill="#D98FA3"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero-section" data-butterflies="2">
+            <img class="hero-bg" src="foto0.jpg" alt="Portada XV años de Juanelys Díaz Castillo">
+            <div class="hero-overlay"></div>
+            <div class="top-garland">
+                <img src="flor-guirnalda.webp" alt="">
+            </div>
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="date date-hidden" aria-hidden="true">30.01.2027</div>
+                    <p class="hero-kicker">Mis XV Años</p>
+                    <h1 class="names">Juanelys</h1>
+                    <p class="hero-apellidos">Díaz Castillo</p>
+                    <p class="hero-frase">Quince primaveras han florecido en mi vida,<br>y hoy quiero celebrarlas contigo.</p>
+                    <div class="scroll-indicator">
+                        <div class="scroll-mouse">
+                            <div class="scroll-wheel"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+        <div class="wave wave-top" style="--from:transparent;--to:var(--cielo-palido)" aria-hidden="true">
+            <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="wave-fill" d="M0,66 C240,12 480,12 720,45 C960,78 1200,80 1440,22 L1440,90 L0,90 Z"/><path class="wave-line" d="M0,66 C240,12 480,12 720,45 C960,78 1200,80 1440,22"/></svg>
+            
+        </div>
+
+        <!-- Countdown -->
+        <section class="countdown-section" data-butterflies="1">
+            <img class="flor flor-tl" src="flor-esquina-amarilla.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <img class="flor flor-tr" src="flor-esquina-rosada.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <div class="section-inner">
+            <h2 class="section-title">Faltan</h2>
+            <div class="countdown-container">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">DÍAS</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">HORAS</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">MINUTOS</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">SEGUNDOS</div>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- Fecha y Lugar -->
+        <div class="wave" style="--from:var(--cielo-palido);--to:var(--cielo-suave)" aria-hidden="true">
+            <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="wave-fill" d="M0,22 C240,80 480,80 720,45 C960,10 1200,12 1440,66 L1440,90 L0,90 Z"/><path class="wave-line" d="M0,22 C240,80 480,80 720,45 C960,10 1200,12 1440,66"/></svg>
+            <svg class="wave-orn" viewBox="0 0 140 28" aria-hidden="true"><path d="M2 14 H48 M92 14 H138" stroke="currentColor" stroke-width="1"/><path d="M70 3 C74 8 74 13 70 19 C66 13 66 8 70 3Z" fill="currentColor"/><path d="M70 17 C62 6 50 7 49 14 C48 19 54 21 57 17 M70 17 C78 6 90 7 91 14 C92 19 86 21 83 17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="70" cy="23" r="1.8" fill="currentColor"/></svg>
+        </div>
+
+        <section class="events-section" data-butterflies="2">
+            <img class="flor flor-mr" src="flor-ramo-rosado.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <img class="flor flor-bl" src="flor-lado-amarilla.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <div class="events-container events-container-single section-inner">
+                <!-- Fiesta de XV -->
+                <div class="event-card">
+                    <div class="event-icon modern-icon tiara-icon">
+                        <img src="icono-corona.png" alt="Corona dorada" class="icon-img">
+                    </div>
+                    <h3 class="event-title">Fiesta de XV Años</h3>
+                    <div class="event-details">
+                        <h4>Día</h4>
+                        <p>Sábado 30 de Enero de 2027 · 6:00 p. m.</p>
+                    </div>
+                    <div class="event-details">
+                        <h4>Lugar</h4>
+                        <p>Evento Still Britt</p>
+                        <img class="lugar-foto" src="lugar.webp" alt="Fachada del lugar Evento Still Britt" decoding="async">
+                    </div>
+                    <button class="btn-wedding" onclick="openLocation('reception')">¿Cómo llegar?
+                        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Photo Gallery -->
+        <div class="wave" style="--from:var(--cielo-suave);--to:var(--cielo-intenso)" aria-hidden="true">
+            <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="wave-fill" d="M0,66 C240,12 480,12 720,45 C960,78 1200,80 1440,22 L1440,90 L0,90 Z"/><path class="wave-line" d="M0,66 C240,12 480,12 720,45 C960,78 1200,80 1440,22"/></svg>
+            <svg class="wave-orn" viewBox="0 0 140 28" aria-hidden="true"><path d="M2 14 H48 M92 14 H138" stroke="currentColor" stroke-width="1"/><path d="M70 3 C74 8 74 13 70 19 C66 13 66 8 70 3Z" fill="currentColor"/><path d="M70 17 C62 6 50 7 49 14 C48 19 54 21 57 17 M70 17 C78 6 90 7 91 14 C92 19 86 21 83 17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="70" cy="23" r="1.8" fill="currentColor"/></svg>
+        </div>
+
+        <section class="gallery-section" data-butterflies="3">
+            <img class="flor flor-bl-sm" src="flor-ramo-amarillo.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <img class="flor flor-br-sm" src="flor-ramo-rosado.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <div class="gallery-container section-inner">
+                <h2 class="section-title">Retratos de mis 15 Años</h2>
+                <p class="section-subtitle">Cada foto guarda un pedacito de esta historia que hoy florece</p>
+                
+                <div class="camera-icon modern-icon">
+                    <svg width="70" height="70" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="7" y="19" width="50" height="34" rx="7" stroke="#E9CF8E" stroke-width="3"/>
+                        <path d="M23 19l3-7h12l3 7" stroke="#E9CF8E" stroke-width="3" stroke-linejoin="round"/>
+                        <circle cx="32" cy="36" r="10" stroke="#E9CF8E" stroke-width="3"/>
+                        <circle cx="32" cy="36" r="4.5" fill="#E9CF8E"/>
+                        <circle cx="48" cy="27" r="2.2" fill="#E9CF8E"/>
+                    </svg>
+                </div>
+                <!-- Carrusel -->
+                <div class="carousel-container">
+                  <button class="carousel-btn carousel-prev" id="prevBtn" aria-label="Foto anterior">‹</button>
+                  <div class="carousel-track-container">
+                    <div class="carousel-track" id="carouselTrack">
+                      <div class="carousel-item">
+                        <img class="framed-photo" src="foto1.jpg" alt="Foto 1 de los XV años de Juanelys">
+                      </div>
+                      <div class="carousel-item">
+                        <img class="framed-photo" src="foto2.jpg" alt="Foto 2 de los XV años de Juanelys">
+                      </div>
+                      <div class="carousel-item">
+                        <img class="framed-photo" src="foto3.jpg" alt="Foto 3 de los XV años de Juanelys">
+                      </div>
+                      <div class="carousel-item">
+                        <img class="framed-photo" src="foto4.jpg" alt="Foto 4 de los XV años de Juanelys">
+                      </div>
+                    </div>
+                  </div>
+                  <button class="carousel-btn carousel-next" id="nextBtn" aria-label="Foto siguiente">›</button>
+                </div>
+
+                <div class="carousel-counter">
+                  <span id="currentSlide">1</span> / <span id="totalSlides">4</span> fotos
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Party Information -->
+        <div class="wave" style="--from:var(--cielo-intenso);--to:var(--cielo-palido)" aria-hidden="true">
+            <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="wave-fill" d="M0,22 C240,80 480,80 720,45 C960,10 1200,12 1440,66 L1440,90 L0,90 Z"/><path class="wave-line" d="M0,22 C240,80 480,80 720,45 C960,10 1200,12 1440,66"/></svg>
+            <svg class="wave-orn" viewBox="0 0 140 28" aria-hidden="true"><path d="M2 14 H48 M92 14 H138" stroke="currentColor" stroke-width="1"/><path d="M70 3 C74 8 74 13 70 19 C66 13 66 8 70 3Z" fill="currentColor"/><path d="M70 17 C62 6 50 7 49 14 C48 19 54 21 57 17 M70 17 C78 6 90 7 91 14 C92 19 86 21 83 17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="70" cy="23" r="1.8" fill="currentColor"/></svg>
+        </div>
+
+        <section class="party-section" data-butterflies="3">
+            <img class="flor flor-tr-side" src="flor-lado-rosada.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <img class="flor flor-bl" src="flor-lado-amarilla.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <div class="party-container section-inner">
+                <h2 class="section-title">Detalles</h2>
+                <p class="section-subtitle">Hagamos juntos una fiesta épica. Aquí algunos detalles a tener en cuenta.</p>
+
+                <div class="party-grid">
+                    <div class="party-card">
+                        <div class="party-icon modern-icon bowtie-icon">
+                            <img src="icono-vestimenta.png" alt="Vestido y traje" class="icon-img">
+                        </div>
+                        <h3>Código de Vestimenta</h3>
+                        <button class="btn-wedding" onclick="showDressCode()">Ver más</button>
+                    </div>
+
+                    <div class="party-card">
+                        <div class="party-icon modern-icon">
+                            <svg width="70" height="70" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="7" y="19" width="50" height="34" rx="7" stroke="#24548A" stroke-width="3"/>
+                                <path d="M23 19l3-7h12l3 7" stroke="#24548A" stroke-width="3" stroke-linejoin="round"/>
+                                <circle cx="32" cy="36" r="10" stroke="#24548A" stroke-width="3"/>
+                                <circle cx="32" cy="36" r="4.5" fill="#C9A45C"/>
+                                <circle cx="48" cy="27" r="2.2" fill="#24548A"/>
+                            </svg>
+                        </div>
+                        <h3>Comparte tus Fotos</h3>
+                        <p>Ayúdanos a capturar cada momento, sube las fotos que tomes durante la fiesta.</p>
+                        <button class="btn-wedding" onclick="sharePhotos()">Subir Fotos</button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Gifts -->
+        <div class="wave" style="--from:var(--cielo-palido);--to:var(--cielo-suave)" aria-hidden="true">
+            <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="wave-fill" d="M0,66 C240,12 480,12 720,45 C960,78 1200,80 1440,22 L1440,90 L0,90 Z"/><path class="wave-line" d="M0,66 C240,12 480,12 720,45 C960,78 1200,80 1440,22"/></svg>
+            <svg class="wave-orn" viewBox="0 0 140 28" aria-hidden="true"><path d="M2 14 H48 M92 14 H138" stroke="currentColor" stroke-width="1"/><path d="M70 3 C74 8 74 13 70 19 C66 13 66 8 70 3Z" fill="currentColor"/><path d="M70 17 C62 6 50 7 49 14 C48 19 54 21 57 17 M70 17 C78 6 90 7 91 14 C92 19 86 21 83 17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="70" cy="23" r="1.8" fill="currentColor"/></svg>
+        </div>
+
+        <section class="gifts-section" data-butterflies="2">
+            <img class="flor flor-bl-sm" src="flor-ramo-amarillo.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <img class="flor flor-br-sm" src="flor-ramo-rosado.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <div class="gifts-container section-inner">
+                <h2 class="section-title">Regalos</h2>
+                <p class="section-subtitle">Si deseas regalarme algo más que tu hermosa presencia.</p>
+                
+                <div class="gift-icon modern-icon">
+                    <img src="icono-regalo.png" alt="Regalo" class="icon-img">
+                </div>
+
+                <button class="btn-wedding" onclick="showGifts()">Ver más</button>
+            </div>
+        </section>
+
+
+        <!-- Footer -->
+        <div class="wave" style="--from:var(--cielo-suave);--to:var(--cielo-footer)" aria-hidden="true">
+            <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path class="wave-fill" d="M0,66 C240,12 480,12 720,45 C960,78 1200,80 1440,22 L1440,90 L0,90 Z"/><path class="wave-line" d="M0,66 C240,12 480,12 720,45 C960,78 1200,80 1440,22"/></svg>
+            <svg class="wave-orn" viewBox="0 0 140 28" aria-hidden="true"><path d="M2 14 H48 M92 14 H138" stroke="currentColor" stroke-width="1"/><path d="M70 3 C74 8 74 13 70 19 C66 13 66 8 70 3Z" fill="currentColor"/><path d="M70 17 C62 6 50 7 49 14 C48 19 54 21 57 17 M70 17 C78 6 90 7 91 14 C92 19 86 21 83 17" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="70" cy="23" r="1.8" fill="currentColor"/></svg>
+        </div>
+
+        <footer class="footer" data-butterflies="1">
+            <img class="flor flor-footer" src="flor-guirnalda.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            <div class="footer-content section-inner">
+                <p>Con cariño,</p>
+                <h3>Juanelys</h3>
+                <p class="footer-date">30 de Enero, 2027</p>
+            </div>
+        </footer>
+        </div>
+
+        <!-- Modal Dress Code -->
+        <div id="dresscodeModal" class="modal-overlay" onclick="closeDressCodeModal(event)">
+            <div class="dresscode-modal" onclick="event.stopPropagation()">
+                <button class="modal-close" onclick="closeDressCodeModal()" aria-label="Cerrar">&times;</button>
+                <h2 class="modal-title-dark">Código de Vestimenta</h2>
+                <p class="modal-text-dark">Te pedimos evitar estos colores, reservados para la quinceañera:</p>
+                <p class="modal-text-dark"><strong>No azul · No crema · No rosado</strong></p>
+                <div class="dresscode-colors">
+                    <span class="color-dot" style="background:#4F82BC;" title="No azul"></span>
+                    <span class="color-dot" style="background:#F1E4C8;" title="No crema"></span>
+                    <span class="color-dot" style="background:#F2A7BC;" title="No rosado"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Regalos -->
+        <div id="giftsModal" class="modal-overlay" onclick="closeGiftsModal(event)">
+            <div class="dresscode-modal" onclick="event.stopPropagation()">
+                <button class="modal-close" onclick="closeGiftsModal()" aria-label="Cerrar">&times;</button>
+                <h2 class="modal-title-dark">Regalos</h2>
+                <p class="modal-text-dark">Tu presencia es mi mejor regalo. Si deseas tener un detalle conmigo, puedes hacerlo por transferencia:</p>
+                <div class="cuenta-box">
+                    <span class="cuenta-label">Número de cuenta</span>
+                    <span class="cuenta-num" id="cuentaNum">10309240031</span>
+                    <button class="btn-wedding cuenta-copy" type="button" onclick="copyAccount()">Copiar número</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast notification -->
+        <div id="toast" class="toast">
+            <div id="toastContent"></div>
+        </div>
+
+        <script>
+        (function() {
+            try {
+                if ('caches' in window) {
+                    caches.keys().then(keys => keys.forEach(k => caches.delete(k))).catch(() => {});
+                }
+                if ('serviceWorker' in navigator) {
+                    navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister())).catch(() => {});
+                }
+            } catch(e) {}
+        })();
+        </script>
+        <script src="JAVAB.js?v=33" defer></script>
+</body>
+</html>
