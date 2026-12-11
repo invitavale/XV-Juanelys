@@ -585,8 +585,10 @@ function copyAccount() {
 }
 
 function confirmAttendance() {
-    // Ejemplo: aquí se debe colocar el enlace real al formulario de Google Forms.
-    window.open('https://docs.google.com/forms/d/e/1FAIpQLSdIYoM33yAkMmS4DZCRVmO9_IE0gZT4eEw8cV0r2PgWlYE0Ag/viewform?usp=header', '_blank');
+    // Confirmación por WhatsApp
+    const telefono = '18492753924';
+    const mensaje = '¡Hola! Confirmo mi asistencia a los XV años de Juanelys el 30 de enero de 2027. 💙';
+    window.open('https://wa.me/' + telefono + '?text=' + encodeURIComponent(mensaje), '_blank');
 }
 
 // Sistema de Toast
