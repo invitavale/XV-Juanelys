@@ -2372,3 +2372,8 @@ body { color: var(--texto); }
 @media (max-width: 480px) {
     .flor-mr { top: 3%; width: 96px; right: -4%; }
 }
+
+/* Logo de WhatsApp en su verde original (otra regla pinta los svg de íconos en rosado) */
+.rsvp-container .whatsapp-icon svg.wa-logo { color: initial !important; fill: none !important; filter: drop-shadow(0 4px 10px rgba(37, 211, 102, 0.35)); }
+.rsvp-container .whatsapp-icon svg.wa-logo .wa-bg { fill: #25D366 !important; stroke: none !important; }
+.rsvp-container .whatsapp-icon svg.wa-logo .wa-phone { fill: #FFFFFF !important; }
