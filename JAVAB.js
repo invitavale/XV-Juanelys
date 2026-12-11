@@ -516,10 +516,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Funciones de los botones
 function openLocation(location) {
-    // Evento Still Britt · Calle Ámbar #15, Las Piedras
+    // Evento Still Britt
     const mapsUrls = {
-        ceremony: "https://maps.google.com/maps?q=18.4366357%2C-68.9635505&z=17&hl=es",
-        reception: "https://maps.google.com/maps?q=18.4366357%2C-68.9635505&z=17&hl=es"
+        ceremony: "https://maps.app.goo.gl/8dns1GjLL6x7fLQr5",
+        reception: "https://maps.app.goo.gl/8dns1GjLL6x7fLQr5"
     };
     const mapsUrl = mapsUrls[location] || mapsUrls.ceremony;
     window.open(mapsUrl, '_blank');
