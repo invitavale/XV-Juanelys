@@ -2377,3 +2377,15 @@ body { color: var(--texto); }
 .rsvp-container .whatsapp-icon svg.wa-logo { color: initial !important; fill: none !important; filter: drop-shadow(0 4px 10px rgba(37, 211, 102, 0.35)); }
 .rsvp-container .whatsapp-icon svg.wa-logo .wa-bg { fill: #25D366 !important; stroke: none !important; }
 .rsvp-container .whatsapp-icon svg.wa-logo .wa-phone { fill: #FFFFFF !important; }
+
+/* Botón "Toca para abrir": sin borde ni aro, y más pequeño */
+.intro-hint {
+    border: none !important;
+    box-shadow: 0 6px 18px rgba(20, 40, 70, 0.3) !important;
+    animation: none !important;
+    padding: 0.45rem 1.1rem 0.45rem 0.5rem !important;
+    gap: 0.5rem !important;
+    font-size: 0.95rem !important;
+}
+.intro-play { width: 26px !important; height: 26px !important; }
+.intro-play svg { width: 12px; height: 12px; }
